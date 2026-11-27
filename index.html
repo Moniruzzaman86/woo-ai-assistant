@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woo AI Assistant — Dashboard (Demo)</title>
+<style>
+  :root{--bg:#0a0b10;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#eef0f7;--muted:#8d92aa;--a:#8b5cf6;--b:#06b6d4;--g:#34d399;--w:#f59e0b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;
+    background:radial-gradient(800px 480px at 0% 0%,rgba(139,92,246,.25),transparent 60%),radial-gradient(700px 460px at 100% 0%,rgba(6,182,212,.16),transparent 60%),var(--bg);padding:28px}
+  .wrap{max-width:1120px;margin:auto}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px}
+  h1{font-size:26px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .badge{font-size:11px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(18px)}
+  .kpi small{color:var(--muted);font-size:12px}
+  .kpi b{display:block;font-size:28px;margin:8px 0 4px;letter-spacing:-.02em}
+  .up{color:var(--g);font-size:12px}
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+  h3{font-size:15px;margin-bottom:14px}
+  label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}
+  input,select,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;font-size:14px;outline:none}
+  input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+  select option{background:#14151c}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button.go{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;font-weight:600;font-size:14px;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--a),var(--b));transition:.2s}
+  button.go:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(139,92,246,.45)}
+  .out{min-height:220px;font-size:14px;line-height:1.7;color:#d9dcec;white-space:pre-wrap}
+  .out em{color:var(--muted);font-style:normal}
+  .copy{float:right;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer}
+  .list div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .list div:last-child{border:0}
+  .st{font-size:11px;padding:4px 9px;border-radius:99px}
+  .s1{background:rgba(52,211,153,.14);color:var(--g)}.s2{background:rgba(245,158,11,.14);color:var(--w)}
+  svg.spark{width:100%;height:64px;margin-top:6px}
+  @media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Woo <span>AI Assistant</span></h1><div class="sub">Store insights and AI-written product copy for WooCommerce</div></div>
+    <div class="badge">Portfolio demo · simulated data & generation</div>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><small>Revenue (30d)</small><b>$48,920</b><span class="up">▲ 12.4%</span>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#8b5cf6" stroke-width="1.6" points="0,24 12,20 24,22 36,14 48,16 60,9 72,12 84,5 100,3"/></svg></div>
+    <div class="card kpi"><small>Orders</small><b>1,284</b><span class="up">▲ 8.1%</span>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#06b6d4" stroke-width="1.6" points="0,20 12,22 24,16 36,18 48,11 60,14 72,8 84,10 100,6"/></svg></div>
+    <div class="card kpi"><small>Conversion</small><b>3.9%</b><span class="up">▲ 0.6%</span>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#34d399" stroke-width="1.6" points="0,22 12,18 24,20 36,15 48,17 60,12 72,13 84,8 100,7"/></svg></div>
+    <div class="card kpi"><small>AI descriptions written</small><b id="cnt">342</b><span class="up">▲ saves ~28 hrs</span>
+      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#f59e0b" stroke-width="1.6" points="0,26 12,24 24,21 36,19 48,15 60,13 72,9 84,6 100,2"/></svg></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>✨ AI Product Description Generator</h3>
+      <label>Product name</label><input id="name" value="Aero Wireless Earbuds">
+      <div class="row">
+        <div><label>Category</label><select id="cat"><option>Audio</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option></select></div>
+        <div><label>Tone</label><select id="tone"><option>Premium</option><option>Friendly</option><option>Playful</option></select></div>
+      </div>
+      <label>Key features (comma separated)</label><input id="feat" value="40h battery, noise cancelling, water resistant">
+      <button class="go" id="gen">Generate description</button>
+    </div>
+    <div class="card">
+      <h3>Result <button class="copy" id="cp">Copy</button></h3>
+      <div class="out" id="out"><em>Your generated copy appears here. Output is template-based for the demo. Connect an LLM API to make it live.</em></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Recent AI suggestions</h3>
+    <div class="list">
+      <div><span>Bundle “Aero Earbuds + Charging Case” — predicted +14% AOV</span><span class="st s1">High impact</span></div>
+      <div><span>12 products missing SEO meta descriptions</span><span class="st s2">Needs review</span></div>
+      <div><span>Restock “Halo Desk Lamp” — stock will run out in 6 days</span><span class="st s2">Urgent</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const openers={Premium:'Experience {n} — crafted for those who expect more.',Friendly:'Meet {n}, the {c} upgrade you’ll love using every day.',Playful:'Say hello to {n}. Your {c} game just levelled up! 🎉'};
+$('gen').onclick=async()=>{
+  const n=$('name').value.trim()||'This product',c=$('cat').value.toLowerCase(),t=$('tone').value;
+  const f=$('feat').value.split(',').map(s=>s.trim()).filter(Boolean);
+  $('out').innerHTML='<em>Generating…</em>';await new Promise(r=>setTimeout(r,900));
+  const text=openers[t].replace('{n}',n).replace('{c}',c)+'\n\n'+
+    (f.length?'Why you’ll love it:\n'+f.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n')+'\n\n':'')+
+    'Order today with free shipping and a 30-day return guarantee.';
+  $('out').textContent=text;$('cnt').textContent=+$('cnt').textContent+1;
+};
+$('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);$('cp').textContent='Copied ✓';setTimeout(()=>$('cp').textContent='Copy',1200)};
+</script>
+</body>
+</html>
