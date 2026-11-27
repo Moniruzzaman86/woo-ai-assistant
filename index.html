@@ -3,101 +3,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woo AI Assistant — Dashboard (Demo)</title>
+<title>Woo AI Assistant — Store Operations (Demo)</title>
 <style>
-  :root{--bg:#0a0b10;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#eef0f7;--muted:#8d92aa;--a:#8b5cf6;--b:#06b6d4;--g:#34d399;--w:#f59e0b}
+  :root{--bg:#090a0f;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#eef0f7;--muted:#8d92aa;--a:#8b5cf6;--b:#06b6d4;--g:#34d399;--w:#f59e0b;--r:#f87171}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;
-    background:radial-gradient(800px 480px at 0% 0%,rgba(139,92,246,.25),transparent 60%),radial-gradient(700px 460px at 100% 0%,rgba(6,182,212,.16),transparent 60%),var(--bg);padding:28px}
-  .wrap{max-width:1120px;margin:auto}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:12px}
-  h1{font-size:26px;letter-spacing:-.02em}
-  h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);font-size:13px;margin-top:4px}
-  .badge{font-size:11px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(18px)}
-  .kpi small{color:var(--muted);font-size:12px}
-  .kpi b{display:block;font-size:28px;margin:8px 0 4px;letter-spacing:-.02em}
-  .up{color:var(--g);font-size:12px}
-  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
-  h3{font-size:15px;margin-bottom:14px}
-  label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}
-  input,select,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;font-size:14px;outline:none}
-  input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
-  select option{background:#14151c}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  button.go{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;font-weight:600;font-size:14px;color:#fff;cursor:pointer;
-    background:linear-gradient(135deg,var(--a),var(--b));transition:.2s}
-  button.go:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(139,92,246,.45)}
-  .out{min-height:220px;font-size:14px;line-height:1.7;color:#d9dcec;white-space:pre-wrap}
-  .out em{color:var(--muted);font-style:normal}
-  .copy{float:right;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:8px;cursor:pointer}
-  .list div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .list div:last-child{border:0}
-  .st{font-size:11px;padding:4px 9px;border-radius:99px}
-  .s1{background:rgba(52,211,153,.14);color:var(--g)}.s2{background:rgba(245,158,11,.14);color:var(--w)}
-  svg.spark{width:100%;height:64px;margin-top:6px}
-  @media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+    background:radial-gradient(900px 520px at 0% 0%,rgba(139,92,246,.22),transparent 60%),radial-gradient(800px 480px at 100% 0%,rgba(6,182,212,.14),transparent 60%),var(--bg)}
+  .shell{display:grid;grid-template-columns:210px minmax(0,1fr) 370px;gap:16px;padding:18px;min-height:100vh}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px)}
+  nav{padding:20px 14px;display:flex;flex-direction:column;gap:6px;height:calc(100vh - 36px);position:sticky;top:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:0 8px 16px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 8px 24px rgba(139,92,246,.45)}
+  .logo svg{width:17px;height:17px}
+  nav button{all:unset;cursor:pointer;padding:11px 12px;border-radius:12px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;transition:.15s}
+  nav button:hover{background:rgba(255,255,255,.05);color:var(--text)}
+  nav button.on{background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(6,182,212,.15));color:#fff;border:1px solid rgba(139,92,246,.35)}
+  .cnt{font-size:11px;background:rgba(248,113,113,.18);color:var(--r);padding:2px 8px;border-radius:99px}
+  .demo{margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.5;border:1px dashed var(--line);border-radius:12px;padding:10px}
+  .center{min-width:0}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 4px 16px;flex-wrap:wrap;gap:10px}
+  h1{font-size:24px;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{padding:16px}.kpi small{color:var(--muted);font-size:12px}.kpi b{display:block;font-size:24px;margin:6px 0 2px;letter-spacing:-.02em}
+  .up{color:var(--g);font-size:12px}.dn{color:var(--r);font-size:12px}
+  .panel{padding:18px;margin-bottom:14px}
+  h3{font-size:14.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 8px}
+  td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:middle}
+  .pill{font-size:11px;padding:3px 9px;border-radius:99px;white-space:nowrap}
+  .Processing{background:rgba(6,182,212,.14);color:var(--b)}.Shipped{background:rgba(139,92,246,.16);color:#b79cff}
+  .Delivered{background:rgba(52,211,153,.14);color:var(--g)}.Pending{background:rgba(245,158,11,.14);color:var(--w)}
+  .Refunded,.Cancelled{background:rgba(248,113,113,.14);color:var(--r)}
+  .btn{all:unset;cursor:pointer;font-size:12px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);color:var(--text);transition:.15s;margin-right:4px;display:inline-block}
+  .btn:hover{border-color:var(--a);background:rgba(139,92,246,.15)}
+  .btn.pri{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff}
+  .btn.pri:hover{box-shadow:0 8px 22px rgba(139,92,246,.45)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;width:140px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b))}
+  .bar.low i{background:linear-gradient(90deg,var(--w),var(--r))}
+  .score{font-weight:700}.hi{color:var(--g)}.mid{color:var(--w)}.lo{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .spark{width:100%;height:90px}
+  /* assistant */
+  aside{display:flex;flex-direction:column;height:calc(100vh - 36px);position:sticky;top:18px;overflow:hidden}
+  aside header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  aside header b{font-size:14.5px}aside header span{font-size:11px;color:var(--g)}
+  #feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:92%;padding:11px 14px;border-radius:15px;font-size:13.2px;line-height:1.55;animation:in .3s ease}
+  .user{align-self:flex-end;background:linear-gradient(135deg,var(--a),#5b8cff);border-bottom-right-radius:5px}
+  .bot{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-bottom-left-radius:5px}
+  .steps{align-self:flex-start;font-size:11.5px;color:var(--muted);border-left:2px solid var(--a);padding-left:10px;display:flex;flex-direction:column;gap:3px;animation:in .3s ease}
+  .steps .ok{color:var(--g)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+  .chip{all:unset;cursor:pointer;font-size:11.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);transition:.15s}
+  .chip:hover{border-color:var(--a);background:rgba(139,92,246,.15)}
+  form{display:flex;gap:8px;padding:0 14px 14px}
+  input,textarea{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit;font-size:13.5px;outline:none;width:100%}
+  input:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(139,92,246,.16)}
+  form button{all:unset;cursor:pointer;width:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b))}
+  form button svg{width:18px;height:18px}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* modal + toast */
+  .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;place-items:center;z-index:20;padding:20px}
+  .ov.show{display:grid}.modal{width:min(520px,100%);padding:24px;background:#12131b;max-height:90vh;overflow:auto}
+  .modal h2{font-size:17px;margin-bottom:4px}.modal .sub{margin-bottom:16px}
+  .tl{display:flex;flex-direction:column;gap:0;margin:6px 0 14px}
+  .tl div{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;position:relative;font-size:13.5px}
+  .tl div:before{content:"";position:absolute;left:6px;top:16px;bottom:0;width:2px;background:var(--line)}
+  .tl div:last-child:before{display:none}
+  .tl i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:#12131b;flex:none;margin-top:2px;z-index:1}
+  .tl .done i{background:var(--g);border-color:var(--g)}.tl .now i{border-color:var(--b);box-shadow:0 0 0 4px rgba(6,182,212,.2)}
+  .tl small{color:var(--muted);display:block;font-size:11.5px}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1c27;border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+  @media(max-width:1180px){.shell{grid-template-columns:190px 1fr}aside{grid-column:1/-1;height:560px;position:static}nav{height:auto;position:static}}
+  @media(max-width:760px){.shell{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}.demo,.brand{display:none}.center{overflow-x:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div><h1>Woo <span>AI Assistant</span></h1><div class="sub">Store insights and AI-written product copy for WooCommerce</div></div>
-    <div class="badge">Portfolio demo · simulated data & generation</div>
+<div class="shell">
+  <nav class="card">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div>Woo AI</div>
+    <button data-v="overview" class="on">Overview</button>
+    <button data-v="orders">Orders</button>
+    <button data-v="carts">Abandoned carts <span class="cnt" id="cartCnt">0</span></button>
+    <button data-v="inventory">Inventory <span class="cnt" id="lowCnt">0</span></button>
+    <button data-v="coupons">Coupons</button>
+    <div class="demo">Portfolio demo. Store data is mock and the AI is rule-based. Nothing leaves your browser. Connect the WooCommerce REST API and an LLM to go live.</div>
+  </nav>
+
+  <div class="center">
+    <div class="top"><div><h1>Store <span>Operations</span></h1><div class="sub" id="viewSub">Live overview of your store</div></div></div>
+    <div id="view"></div>
   </div>
 
-  <div class="kpis">
-    <div class="card kpi"><small>Revenue (30d)</small><b>$48,920</b><span class="up">▲ 12.4%</span>
-      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#8b5cf6" stroke-width="1.6" points="0,24 12,20 24,22 36,14 48,16 60,9 72,12 84,5 100,3"/></svg></div>
-    <div class="card kpi"><small>Orders</small><b>1,284</b><span class="up">▲ 8.1%</span>
-      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#06b6d4" stroke-width="1.6" points="0,20 12,22 24,16 36,18 48,11 60,14 72,8 84,10 100,6"/></svg></div>
-    <div class="card kpi"><small>Conversion</small><b>3.9%</b><span class="up">▲ 0.6%</span>
-      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#34d399" stroke-width="1.6" points="0,22 12,18 24,20 36,15 48,17 60,12 72,13 84,8 100,7"/></svg></div>
-    <div class="card kpi"><small>AI descriptions written</small><b id="cnt">342</b><span class="up">▲ saves ~28 hrs</span>
-      <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#f59e0b" stroke-width="1.6" points="0,26 12,24 24,21 36,19 48,15 60,13 72,9 84,6 100,2"/></svg></div>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h3>✨ AI Product Description Generator</h3>
-      <label>Product name</label><input id="name" value="Aero Wireless Earbuds">
-      <div class="row">
-        <div><label>Category</label><select id="cat"><option>Audio</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option></select></div>
-        <div><label>Tone</label><select id="tone"><option>Premium</option><option>Friendly</option><option>Playful</option></select></div>
-      </div>
-      <label>Key features (comma separated)</label><input id="feat" value="40h battery, noise cancelling, water resistant">
-      <button class="go" id="gen">Generate description</button>
-    </div>
-    <div class="card">
-      <h3>Result <button class="copy" id="cp">Copy</button></h3>
-      <div class="out" id="out"><em>Your generated copy appears here. Output is template-based for the demo. Connect an LLM API to make it live.</em></div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <h3>Recent AI suggestions</h3>
-    <div class="list">
-      <div><span>Bundle “Aero Earbuds + Charging Case” — predicted +14% AOV</span><span class="st s1">High impact</span></div>
-      <div><span>12 products missing SEO meta descriptions</span><span class="st s2">Needs review</span></div>
-      <div><span>Restock “Halo Desk Lamp” — stock will run out in 6 days</span><span class="st s2">Urgent</span></div>
-    </div>
-  </div>
+  <aside class="card">
+    <header><b>✨ AI Store Assistant</b><span>● Connected to demo store</span></header>
+    <div id="feed"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="q" placeholder="Try: duplicate order 1042" autocomplete="off"><button aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+  </aside>
 </div>
+
+<div class="ov" id="ov"><div class="card modal" id="modal"></div></div>
+<div id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);
-const openers={Premium:'Experience {n} — crafted for those who expect more.',Friendly:'Meet {n}, the {c} upgrade you’ll love using every day.',Playful:'Say hello to {n}. Your {c} game just levelled up! 🎉'};
-$('gen').onclick=async()=>{
-  const n=$('name').value.trim()||'This product',c=$('cat').value.toLowerCase(),t=$('tone').value;
-  const f=$('feat').value.split(',').map(s=>s.trim()).filter(Boolean);
-  $('out').innerHTML='<em>Generating…</em>';await new Promise(r=>setTimeout(r,900));
-  const text=openers[t].replace('{n}',n).replace('{c}',c)+'\n\n'+
-    (f.length?'Why you’ll love it:\n'+f.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n')+'\n\n':'')+
-    'Order today with free shipping and a 30-day return guarantee.';
-  $('out').textContent=text;$('cnt').textContent=+$('cnt').textContent+1;
+/* ---------- helpers ---------- */
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var nowStr=function(){return new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+
+/* ---------- mock store data ---------- */
+var STAGES=['Order placed','Payment confirmed','Packed','Shipped','Out for delivery','Delivered'];
+var state={
+  nextId:1050,
+  orders:[
+    {id:1042,customer:'Sarah Ahmed',email:'sarah@example.com',items:[['Aero Wireless Earbuds',1,79],['Charging Case',1,19]],status:'Shipped',stage:3,carrier:'DHL',track:'DH7782109341',date:'Nov 25'},
+    {id:1043,customer:'Daniel Cruz',email:'daniel@example.com',items:[['Halo Desk Lamp',2,64]],status:'Processing',stage:1,carrier:'FedEx',track:'FX2209988134',date:'Nov 26'},
+    {id:1044,customer:'Priya Nair',email:'priya@example.com',items:[['Lumen Smart Watch',1,189]],status:'Delivered',stage:5,carrier:'UPS',track:'UP1Z88392011',date:'Nov 22'},
+    {id:1045,customer:'Tom Becker',email:'tom@example.com',items:[['Aero Wireless Earbuds',2,79]],status:'Pending',stage:0,carrier:'—',track:'—',date:'Nov 27'},
+    {id:1046,customer:'Mei Lin',email:'mei@example.com',items:[['Nimbus Yoga Mat',1,45],['Halo Desk Lamp',1,64]],status:'Shipped',stage:4,carrier:'DHL',track:'DH7782188820',date:'Nov 24'},
+    {id:1047,customer:'Omar Khan',email:'omar@example.com',items:[['Lumen Smart Watch',1,189]],status:'Delivered',stage:5,carrier:'FedEx',track:'FX2209912001',date:'Nov 20'}
+  ],
+  carts:[
+    {id:1,customer:'Lena Fischer',email:'lena@example.com',items:[['Lumen Smart Watch',1,189],['Aero Wireless Earbuds',1,79]],mins:42,visits:3,sent:false},
+    {id:2,customer:'Jake Morris',email:'jake@example.com',items:[['Nimbus Yoga Mat',2,45]],mins:190,visits:1,sent:false},
+    {id:3,customer:'Aisha Rahman',email:'aisha@example.com',items:[['Halo Desk Lamp',3,64]],mins:75,visits:4,sent:false},
+    {id:4,customer:'Chris Wong',email:'chris@example.com',items:[['Charging Case',1,19]],mins:1500,visits:1,sent:false},
+    {id:5,customer:'Nina Petrova',email:'nina@example.com',items:[['Lumen Smart Watch',2,189]],mins:20,visits:2,sent:false}
+  ],
+  products:[
+    {name:'Aero Wireless Earbuds',stock:34,min:15,sold:412,price:79},
+    {name:'Halo Desk Lamp',stock:6,min:12,sold:230,price:64},
+    {name:'Lumen Smart Watch',stock:18,min:10,sold:156,price:189},
+    {name:'Nimbus Yoga Mat',stock:4,min:10,sold:98,price:45},
+    {name:'Charging Case',stock:52,min:20,sold:301,price:19}
+  ],
+  coupons:[{code:'WELCOME10',pct:10,uses:84,active:true},{code:'BLACKFRI25',pct:25,uses:211,active:true}],
+  recovered:0, recoveredValue:0
 };
-$('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);$('cp').textContent='Copied ✓';setTimeout(()=>$('cp').textContent='Copy',1200)};
+var view='overview';
+
+/* ---------- derived ---------- */
+var orderTotal=function(o){return o.items.reduce(function(s,i){return s+i[1]*i[2]},0)};
+var cartValue=function(c){return c.items.reduce(function(s,i){return s+i[1]*i[2]},0)};
+// intent score: bigger carts, repeat visits and recent abandonment convert better
+var cartScore=function(c){
+  var s=30+Math.min(30,cartValue(c)/10)+Math.min(24,c.visits*8)-Math.min(28,c.mins/60);
+  return Math.max(5,Math.min(97,Math.round(s)));
+};
+var scoreCls=function(n){return n>=70?'hi':n>=45?'mid':'lo'};
+var findOrder=function(id){return state.orders.filter(function(o){return o.id===id})[0]};
+var lowStock=function(){return state.products.filter(function(p){return p.stock<p.min})};
+var ago=function(m){return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+
+/* ---------- actions (used by both UI buttons and the assistant) ---------- */
+function toast(t){var el=$('#toast');el.textContent=t;el.className='show';clearTimeout(toast.t);toast.t=setTimeout(function(){el.className=''},2400)}
+function duplicateOrder(id){
+  var o=findOrder(id);if(!o)return null;
+  var n={id:state.nextId++,customer:o.customer,email:o.email,items:o.items.map(function(i){return i.slice()}),status:'Pending',stage:0,carrier:'—',track:'—',date:'Today'};
+  state.orders.unshift(n);render();toast('Order #'+n.id+' created from #'+id);return n;
+}
+function refundOrder(id){
+  var o=findOrder(id);if(!o)return null;
+  if(o.status==='Refunded'||o.status==='Cancelled')return 'already';
+  o.status='Refunded';render();toast('Order #'+id+' refunded');return 'ok';
+}
+function sendRecovery(c){
+  if(c.sent)return false;c.sent=true;
+  if(cartScore(c)>=45){state.recovered++;state.recoveredValue+=Math.round(cartValue(c)*0.9)}
+  render();return true;
+}
+function recoveryEmail(c){
+  var first=c.customer.split(' ')[0],names=c.items.map(function(i){return i[0]}).join(' and ');
+  return 'Subject: '+first+', your '+c.items[0][0]+' is waiting\n\nHi '+first+',\n\nYou left '+names+' in your cart. Good news: it is still in stock, and we saved 10% for you with code COMEBACK10 (valid 48 hours).\n\nComplete your order: https://your-store.com/cart\n\nThanks,\nThe Store Team';
+}
+function createCoupon(pct,code){
+  code=code||('SAVE'+pct+Math.floor(Math.random()*90+10));
+  state.coupons.unshift({code:code,pct:pct,uses:0,active:true});render();toast('Coupon '+code+' created');return code;
+}
+
+/* ---------- views ---------- */
+var views={};
+views.overview=function(){
+  var rev=state.orders.filter(function(o){return o.status!=='Refunded'&&o.status!=='Cancelled'}).reduce(function(s,o){return s+orderTotal(o)},0);
+  var open=state.carts.filter(function(c){return !c.sent});
+  var lost=open.reduce(function(s,c){return s+cartValue(c)},0);
+  var hot=open.filter(function(c){return cartScore(c)>=70}).length;
+  return '<div class="kpis">'+
+   '<div class="card kpi"><small>Revenue</small><b>'+money(rev)+'</b><span class="up">▲ 12.4% vs last week</span></div>'+
+   '<div class="card kpi"><small>Orders</small><b>'+state.orders.length+'</b><span class="up">▲ 8.1%</span></div>'+
+   '<div class="card kpi"><small>Abandoned value</small><b>'+money(lost)+'</b><span class="dn">'+open.length+' carts · '+hot+' high-intent</span></div>'+
+   '<div class="card kpi"><small>Recovered by AI</small><b>'+money(state.recoveredValue)+'</b><span class="up">'+state.recovered+' carts won back</span></div></div>'+
+   '<div class="two"><div class="card panel"><h3>Sales trend (7 days)</h3><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#g)" points="0,40 0,30 16,26 32,28 48,18 64,20 80,9 100,5 100,40"/><polyline fill="none" stroke="#8b5cf6" stroke-width="1.6" points="0,30 16,26 32,28 48,18 64,20 80,9 100,5"/></svg></div>'+
+   '<div class="card panel"><h3>AI suggestions</h3>'+suggestions()+'</div></div>'+
+   '<div class="card panel"><h3>Recent orders <button class="btn" data-go="orders">View all</button></h3>'+ordersTable(state.orders.slice(0,4))+'</div>';
+};
+function suggestions(){
+  var out=[],hot=state.carts.filter(function(c){return !c.sent&&cartScore(c)>=70}).length;
+  if(hot)out.push('<b>'+hot+' high-intent abandoned carts</b> ready for recovery <button class="btn pri" data-go="carts">Recover</button>');
+  var low=lowStock();if(low.length)out.push('<b>'+low.length+' products below stock threshold</b> <button class="btn" data-go="inventory">Review</button>');
+  var pend=state.orders.filter(function(o){return o.status==='Pending'}).length;if(pend)out.push('<b>'+pend+' orders awaiting payment</b> <button class="btn" data-go="orders">Open</button>');
+  return out.length?out.map(function(t){return '<div style="padding:9px 0;border-top:1px solid var(--line);font-size:13px">'+t+'</div>'}).join(''):'<div class="sub">Nothing needs attention 🎉</div>';
+}
+function ordersTable(list){
+  return '<table><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr>'+list.map(function(o){
+    return '<tr><td><b>#'+o.id+'</b><br><span class="sub">'+esc(o.date)+'</span></td><td>'+esc(o.customer)+'</td><td>'+money(orderTotal(o))+'</td><td><span class="pill '+o.status+'">'+o.status+'</span></td>'+
+    '<td><button class="btn" data-track="'+o.id+'">Track</button><button class="btn" data-dup="'+o.id+'">Duplicate</button><button class="btn" data-refund="'+o.id+'"'+((o.status==='Refunded'||o.status==='Cancelled')?' disabled':'')+'>Refund</button></td></tr>';
+  }).join('')+'</table>';
+}
+views.orders=function(){return '<div class="card panel"><h3>All orders</h3>'+ordersTable(state.orders)+'</div>'};
+views.carts=function(){
+  var open=state.carts.filter(function(c){return !c.sent});
+  var rows=state.carts.slice().sort(function(a,b){return cartScore(b)-cartScore(a)}).map(function(c){
+    var sc=cartScore(c);
+    return '<tr><td><b>'+esc(c.customer)+'</b><br><span class="sub">'+esc(c.email)+'</span></td><td>'+c.items.map(function(i){return esc(i[0])+' ×'+i[1]}).join('<br>')+'</td><td>'+money(cartValue(c))+'</td><td>'+ago(c.mins)+'</td>'+
+    '<td><span class="score '+scoreCls(sc)+'">'+sc+'%</span><br><span class="sub">recovery chance</span></td><td>'+(c.sent?'<span class="pill Delivered">Email sent</span>':'<button class="btn pri" data-recover="'+c.id+'">Send recovery</button>')+'</td></tr>';
+  }).join('');
+  return '<div class="card panel"><h3>Abandoned carts <button class="btn pri" id="recoverAll"'+(open.some(function(c){return cartScore(c)>=70})?'':' disabled')+'>Recover all high-intent</button></h3><table><tr><th>Customer</th><th>Cart</th><th>Value</th><th>Left</th><th>AI score</th><th></th></tr>'+rows+'</table></div>';
+};
+views.inventory=function(){
+  return '<div class="card panel"><h3>Inventory <button class="btn" id="restockAll">Restock all low items</button></h3><table><tr><th>Product</th><th>Stock</th><th>Sold</th><th></th></tr>'+state.products.map(function(p){
+    var low=p.stock<p.min;
+    return '<tr><td><b>'+esc(p.name)+'</b><br><span class="sub">'+money(p.price)+'</span></td><td><div class="bar'+(low?' low':'')+'"><i style="width:'+Math.min(100,p.stock/(p.min*3)*100)+'%"></i></div><span class="sub">'+p.stock+' units'+(low?' · low':'')+'</span></td><td>'+p.sold+'</td><td><button class="btn" data-restock="'+esc(p.name)+'">+50 units</button></td></tr>';
+  }).join('')+'</table></div>';
+};
+views.coupons=function(){
+  return '<div class="card panel"><h3>Coupons <button class="btn pri" id="newCoupon">+ New 15% coupon</button></h3><table><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Status</th></tr>'+state.coupons.map(function(c){
+    return '<tr><td><b>'+esc(c.code)+'</b></td><td>'+c.pct+'%</td><td>'+c.uses+'</td><td><span class="pill Delivered">Active</span></td></tr>';
+  }).join('')+'</table></div>';
+};
+var subs={overview:'Live overview of your store',orders:'Track, duplicate and refund orders',carts:'AI-scored recovery opportunities',inventory:'Stock levels and alerts',coupons:'Discount codes'};
+
+function render(){
+  $('#view').innerHTML=views[view]();$('#viewSub').textContent=subs[view];
+  $('#cartCnt').textContent=state.carts.filter(function(c){return !c.sent}).length;
+  $('#lowCnt').textContent=lowStock().length;
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)});
+}
+
+/* ---------- modals ---------- */
+function openModal(html){$('#modal').innerHTML=html;$('#ov').classList.add('show')}
+function closeModal(){$('#ov').classList.remove('show')}
+function trackModal(o){
+  var tl=STAGES.map(function(s,i){var cls=i<o.stage?'done':i===o.stage?'now':'';
+    return '<div class="'+cls+'"><i></i><span>'+s+(i<=o.stage&&o.stage>0&&i===o.stage?'<small>Current status</small>':'')+'</span></div>'}).join('');
+  openModal('<h2>Order #'+o.id+' · '+esc(o.customer)+'</h2><div class="sub">'+(o.carrier!=='—'?esc(o.carrier)+' · '+esc(o.track):'Not shipped yet')+'</div><div class="tl">'+tl+'</div><button class="btn" id="mclose">Close</button>');
+}
+function recoveryModal(c){
+  openModal('<h2>Recovery email for '+esc(c.customer)+'</h2><div class="sub">AI-written draft · recovery chance '+cartScore(c)+'%</div><textarea id="mail" rows="10">'+esc(recoveryEmail(c))+'</textarea><div style="margin-top:14px"><button class="btn pri" id="msend" data-cid="'+c.id+'">Send email</button><button class="btn" id="mclose">Cancel</button></div>');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,#ov');if(!t)return;
+  if(t.id==='ov'&&e.target===t)return closeModal();
+  if(t.dataset.v){view=t.dataset.v;return render()}
+  if(t.dataset.go){view=t.dataset.go;return render()}
+  if(t.dataset.track){return trackModal(findOrder(+t.dataset.track))}
+  if(t.dataset.dup){return duplicateOrder(+t.dataset.dup)}
+  if(t.dataset.refund){return refundOrder(+t.dataset.refund)}
+  if(t.dataset.recover){return recoveryModal(state.carts.filter(function(c){return c.id===+t.dataset.recover})[0])}
+  if(t.id==='mclose')return closeModal();
+  if(t.id==='msend'){var c=state.carts.filter(function(x){return x.id===+t.dataset.cid})[0];closeModal();sendRecovery(c);return toast('Recovery email sent to '+c.email)}
+  if(t.id==='recoverAll'){return recoverAll()}
+  if(t.dataset.restock){return restock(t.dataset.restock)}
+  if(t.id==='restockAll'){var n=lowStock();n.forEach(function(p){p.stock+=50});render();return toast(n.length+' products restocked')}
+  if(t.id==='newCoupon'){return createCoupon(15)}
+});
+function recoverAll(){var l=state.carts.filter(function(c){return !c.sent&&cartScore(c)>=70});l.forEach(sendRecovery);toast(l.length+' recovery emails sent');return l}
+function restock(name){var p=state.products.filter(function(x){return x.name===name})[0];if(p){p.stock+=50;render();toast(p.name+' restocked (+50)');return p}}
+
+/* ---------- AI assistant (rule-based demo; swap handle() for an LLM + tool calls) ---------- */
+var feed=$('#feed');
+function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;feed.appendChild(d);feed.scrollTop=feed.scrollHeight;return d}
+async function run(steps,fn){
+  var box=add('steps','');
+  for(var i=0;i<steps.length;i++){var r=document.createElement('div');r.innerHTML='<span>⟳</span> '+esc(steps[i]);box.appendChild(r);feed.scrollTop=feed.scrollHeight;await sleep(420);r.className='ok';r.firstChild.textContent='✓'}
+  add('msg bot',fn());
+}
+async function handle(text){
+  var t=text.toLowerCase(),id=(t.match(/\b(\d{4})\b/)||[])[1];id=id?+id:null;
+  var o=id?findOrder(id):null;
+  if(/duplicate|clone|copy|reorder/.test(t)){
+    if(!id)return run(['Parsing request'],function(){return 'Which order should I duplicate? Try <b>duplicate order 1042</b>.'});
+    return run(['Intent: duplicate order','Calling get_order('+id+')','Calling create_order(copy)'],function(){
+      if(!o)return 'I couldn’t find order <b>#'+id+'</b>.';
+      var n=duplicateOrder(id);return 'Done. Created <b>#'+n.id+'</b> for '+esc(n.customer)+' with the same '+n.items.length+' item(s), total <b>'+money(orderTotal(n))+'</b>. Status: <b>Pending payment</b>.';
+    });
+  }
+  if(/refund|cancel/.test(t)&&id){
+    return run(['Intent: refund order','Calling get_order('+id+')','Calling create_refund()'],function(){
+      if(!o)return 'I couldn’t find order <b>#'+id+'</b>.';
+      return refundOrder(id)==='already'?'Order <b>#'+id+'</b> is already refunded or cancelled.':'Refunded <b>'+money(orderTotal(o))+'</b> for order <b>#'+id+'</b> to '+esc(o.customer)+'.';
+    });
+  }
+  if(/track|where|status|shipping|delivery/.test(t)&&id){
+    return run(['Intent: order tracking','Calling get_order('+id+')','Reading carrier events'],function(){
+      if(!o)return 'I couldn’t find order <b>#'+id+'</b>.';
+      setTimeout(function(){trackModal(o)},250);
+      return 'Order <b>#'+id+'</b> ('+esc(o.customer)+') is at <b>'+STAGES[o.stage]+'</b>'+(o.carrier!=='—'?' with '+esc(o.carrier)+', tracking <b>'+esc(o.track)+'</b>':'')+'. Opening the full timeline…';
+    });
+  }
+  if(/recover all|send.*(all|everyone)|recover.*high/.test(t)){
+    return run(['Intent: bulk recovery','Filtering carts with score ≥ 70%','Drafting emails with COMEBACK10'],function(){
+      var l=recoverAll();return l.length?'Sent <b>'+l.length+'</b> recovery emails ('+money(l.reduce(function(s,c){return s+cartValue(c)},0))+' at stake): '+l.map(function(c){return esc(c.customer)}).join(', ')+'.':'No unsent high-intent carts left.';
+    });
+  }
+  if(/recover|email/.test(t)&&!/abandon/.test(t)){
+    var c=state.carts.filter(function(x){return t.indexOf(x.customer.split(' ')[0].toLowerCase())>-1})[0];
+    if(c)return run(['Intent: recover one cart','Reading cart for '+c.customer,'Writing personalised email'],function(){
+      if(c.sent)return esc(c.customer)+' has already received a recovery email.';
+      setTimeout(function(){view='carts';render();recoveryModal(c)},250);return 'Drafted a recovery email for <b>'+esc(c.customer)+'</b> ('+money(cartValue(c))+', '+cartScore(c)+'% chance). Review and send it in the window.';
+    });
+  }
+  if(/abandon|cart/.test(t)){
+    return run(['Intent: abandoned carts','Calling get_carts(status=abandoned)','Scoring recovery likelihood'],function(){
+      var open=state.carts.filter(function(c){return !c.sent}).sort(function(a,b){return cartScore(b)-cartScore(a)});
+      if(!open.length)return 'No abandoned carts waiting. Everything has been actioned.';
+      setTimeout(function(){view='carts';render()},250);
+      return '<b>'+open.length+' abandoned carts</b> worth <b>'+money(open.reduce(function(s,c){return s+cartValue(c)},0))+'</b>. Best opportunities:<br>'+open.slice(0,3).map(function(c){return '• '+esc(c.customer)+' — '+money(cartValue(c))+' ('+cartScore(c)+'%)'}).join('<br>')+'<br>Say <b>recover all</b> to email the high-intent ones.';
+    });
+  }
+  if(/stock|inventory|restock/.test(t)){
+    return run(['Intent: inventory check','Calling get_products(stock)','Comparing to thresholds'],function(){
+      var low=lowStock();
+      if(/restock/.test(t)&&low.length){low.forEach(function(p){p.stock+=50});render();return 'Restocked <b>'+low.length+'</b> low items (+50 each): '+low.map(function(p){return esc(p.name)}).join(', ')+'.'}
+      setTimeout(function(){view='inventory';render()},250);
+      return low.length?'<b>'+low.length+' low-stock products</b>:<br>'+low.map(function(p){return '• '+esc(p.name)+': '+p.stock+' left (min '+p.min+')'}).join('<br>')+'<br>Say <b>restock</b> to top them up.':'All products are above their stock thresholds.';
+    });
+  }
+  if(/coupon|discount|promo/.test(t)){
+    var pct=(t.match(/(\d{1,2})\s*%/)||t.match(/\b(\d{1,2})\b/)||[])[1];pct=pct?+pct:10;
+    return run(['Intent: create coupon','Calling create_coupon('+pct+'%)'],function(){var code=createCoupon(pct);return 'Created coupon <b>'+code+'</b> for <b>'+pct+'% off</b>. It’s active now.'});
+  }
+  if(/sales|revenue|today|summary|top|best/.test(t)){
+    return run(['Intent: sales summary','Aggregating orders','Ranking products'],function(){
+      var rev=state.orders.filter(function(x){return x.status!=='Refunded'&&x.status!=='Cancelled'}).reduce(function(s,x){return s+orderTotal(x)},0);
+      var top=state.products.slice().sort(function(a,b){return b.sold-a.sold}).slice(0,3);
+      return 'Revenue: <b>'+money(rev)+'</b> across <b>'+state.orders.length+'</b> orders. Top sellers:<br>'+top.map(function(p,i){return (i+1)+'. '+esc(p.name)+' ('+p.sold+' sold)'}).join('<br>');
+    });
+  }
+  return run(['Parsing request'],function(){return 'I can <b>track</b> or <b>duplicate</b> an order, <b>refund</b> it, review <b>abandoned carts</b>, <b>recover</b> them, check <b>stock</b>, create a <b>coupon</b>, or give a <b>sales summary</b>. Try a suggestion below.'});
+}
+async function send(text){if(!text.trim())return;add('msg user',esc(text));$('#q').value='';await handle(text)}
+$('#f').onsubmit=function(e){e.preventDefault();send($('#q').value)};
+['Track order 1042','Duplicate order 1042','Show abandoned carts','Recover all','Low stock','Create 20% coupon','Sales summary'].forEach(function(s){
+  var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s;c.onclick=function(){send(s)};$('#chips').appendChild(c)});
+add('msg bot','Hi! I manage your store. I can <b>track</b> and <b>duplicate orders</b>, spot <b>abandoned carts</b>, and handle stock and coupons. What do you need?');
+render();
 </script>
 </body>
 </html>
